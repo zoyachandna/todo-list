@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- =============================================
+         HEADER: App title and subtitle
+    ============================================= -->
+    <header class="app-header">
+      <h1>To-Do <span>List</span></h1>
+      <p>Organize your day, one task at a time.</p>
+    </header>
+
+    <!-- =============================================
+         INPUT SECTION: Add a new task
+    ============================================= -->
+    <section class="card input-section" aria-label="Add a new task">
+
+      <!-- Text field for entering the task name -->
+      <input
+        type="text"
+        id="task-input"
+        class="task-input"
+        placeholder="What do you need to do?"
+        aria-label="New task description"
+        maxlength="200"
+      />
+
+      <!-- Button to submit/add the task -->
+      <button id="tskBtn" type="button" aria-label="Add task">
+        <span class="btn-icon" aria-hidden="true">＋</span>
+        Add Task
+      </button>
+
+    </section>
+
+    <!-- =============================================
+         TASK LIST SECTION: Displays all tasks
+         (populated dynamically via JavaScript)
+    ============================================= -->
+    <section class="card task-list-section" aria-label="Task list" id="task-list-section">
+
+      <!-- Empty state shown when no tasks exist -->
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">📋</span>
+        <span>No tasks yet — add one above!</span>
+      </div>
+
+      
+      <ul id="task-list" role="list" aria-label="Your tasks">
+</ul>
+
+    </section>
+
+    <!-- =============================================
+         CLEAR ALL BUTTON: Removes all tasks
+    ============================================= -->
+    <div class="clear-all-wrapper">
+      <button id="clear-all-btn" type="button" aria-label="Clear all tasks">
+        ✕ Clear All
+      </button>
+    </div>
+
+    <!-- =============================================
+         FOOTER: Summary statistics
+    ============================================= -->
+    <footer class="footer-section" aria-label="Task statistics">
+
+      <!-- Total tasks count -->
+      <div class="stat-card" id="stat-total">
+        <span class="stat-label">Total</span>
+        <span class="stat-value" id="count-total">0</span>
+      </div>
+
+      <!-- Completed tasks count -->
+      <div class="stat-card" id="stat-completed">
+        <span class="stat-label">Completed</span>
+        <span class="stat-value" id="count-completed">0</span>
+      </div>
+
+      <!-- Remaining (incomplete) tasks count -->
+      <div class="stat-card" id="stat-remaining">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value" id="count-remaining">0</span>
+      </div>
+
+    </footer>
+
+  </div><!-- /.app-container -->
+
+  <!-- Your JavaScript file goes here -->
+  <!-- <script src="app.js"></script> -->
+<script src="script.js"></script>
+</body>
+</html>

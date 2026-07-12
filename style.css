@@ -1,0 +1,446 @@
+/* =============================================
+   RESET & BASE
+============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+  background-color: #f0f4f8;
+  color: #2d3748;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* =============================================
+   LAYOUT WRAPPER
+============================================= */
+.app-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* =============================================
+   HEADER / TITLE
+============================================= */
+.app-header {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.app-header h1 span {
+  color: #667eea;
+}
+
+.app-header p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: #718096;
+}
+
+/* =============================================
+   CARD SURFACE (shared)
+============================================= */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 1.25rem 1.5rem;
+}
+
+/* =============================================
+   INPUT SECTION
+============================================= */
+.input-section {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+/* Task text input */
+#task-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.975rem;
+  color: #2d3748;
+  background: #f7f8fc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#task-input::placeholder {
+  color: #a0aec0;
+}
+
+#task-input:hover {
+  border-color: #cbd5e0;
+  background: #f0f4f8;
+}
+
+#task-input:focus {
+  border-color: #667eea;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* Add Task button */
+#tskBtn{
+  padding: 0.75rem 1.25rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #667eea;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+#tskBtn:hover {
+  background: #5a6fd6;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+  transform: translateY(-1px);
+}
+
+#tskBtn:active {
+  background: #4c5fc4;
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+#tskBtn .btn-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* =============================================
+   TASK LIST SECTION
+============================================= */
+.task-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Empty state message */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #a0aec0;
+  font-size: 0.925rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.empty-state .empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+/* List reset */
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* =============================================
+   INDIVIDUAL TASK ITEM
+============================================= */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #f7f8fc;
+  border: 1.5px solid #e8ecf3;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: #cbd5e0;
+  background: #f0f4f8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Completed state */
+.task-item.completed {
+  background: #f0fff4;
+  border-color: #c6f6d5;
+  opacity: 0.8;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+/* Checkbox-style complete indicator */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.task-item.completed .task-checkbox {
+  background: #48bb78;
+  border-color: #48bb78;
+}
+
+.task-checkbox::after {
+  content: "";
+  display: none;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #ffffff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.task-item.completed .task-checkbox::after {
+  display: block;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #2d3748;
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+/* Edit mode input (JS toggles display) */
+.task-edit-input {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #2d3748;
+  background: #ffffff;
+  border: 1.5px solid #667eea;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  outline: none;
+  display: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Task action buttons group */
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Base style for all task action buttons */
+.btn-task {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  line-height: 1;
+}
+
+.btn-task:hover {
+  transform: translateY(-1px);
+}
+
+.btn-task:active {
+  transform: translateY(0);
+}
+
+/* Complete button */
+.btn-complete {
+  color: #38a169;
+  background: #f0fff4;
+  border-color: #c6f6d5;
+}
+
+.btn-complete:hover {
+  background: #c6f6d5;
+  border-color: #9ae6b4;
+}
+
+.task-item.completed .btn-complete {
+  color: #a0aec0;
+  background: #edf2f7;
+  border-color: #e2e8f0;
+}
+
+/* Edit button */
+.btn-edit {
+  color: #3182ce;
+  background: #ebf8ff;
+  border-color: #bee3f8;
+}
+
+.btn-edit:hover {
+  background: #bee3f8;
+  border-color: #90cdf4;
+}
+
+/* Delete button */
+.btn-delete {
+  color: #e53e3e;
+  background: #fff5f5;
+  border-color: #fed7d7;
+}
+
+.btn-delete:hover {
+  background: #fed7d7;
+  border-color: #fc8181;
+}
+
+/* =============================================
+   CLEAR ALL BUTTON
+============================================= */
+.clear-all-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#clear-all-btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e53e3e;
+  background: #fff5f5;
+  border: 1.5px solid #fed7d7;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#clear-all-btn:hover {
+  background: #fed7d7;
+  border-color: #fc8181;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(229, 62, 62, 0.2);
+}
+
+#clear-all-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* =============================================
+   FOOTER / STATS SECTION
+============================================= */
+.footer-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+/* Individual stat card */
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  line-height: 1;
+}
+
+/* Color accents per stat type */
+#stat-total .stat-value     { color: #667eea; }
+#stat-completed .stat-value { color: #48bb78; }
+#stat-remaining .stat-value { color: #ed8936; }
+
+/* =============================================
+   RESPONSIVE — MOBILE
+============================================= */
+@media (max-width: 480px) {
+  body {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  #tskBtn{
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  .task-actions {
+    gap: 0.3rem;
+  }
+
+  .btn-task {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .footer-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}
